@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Filmaciones Omega</title>
+<meta name="description" content="Video Filmaciones Omega: video y fotografía para XV años, bodas, bautizos, primeras comuniones y celebraciones sociales.">
+<style>
+  :root {
+    --bg: #0C0B09;
+    --bg-2: #181510;
+    --line: #2E281D;
+    --text: #F7F3EA;
+    --silver: #D9DEE6;
+    --muted: #BDB6A6;
+    --gold: #D4A537;
+    --gold-hover: #E8BE5A;
+    --turq: #2EC7D9;
+    --rec: #E63946;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: var(--turq); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(12,11,9,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+  .logo { font-weight: 800; letter-spacing: .06em; color: var(--silver); text-transform: uppercase; font-size: .95rem; }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 22px; }
+  nav a { color: var(--muted); font-size: .95rem; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--gold); color: #111; font-weight: 800; font-size: 1rem; box-shadow: 0 8px 24px rgba(212,165,55,.25); transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+  .btn:hover { background: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212,165,55,.35); text-decoration: none; }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--turq); outline-offset: 3px; }
+  .btn.ghost { background: transparent; color: var(--silver); border: 1px solid #5A5244; box-shadow: none; }
+  .btn.ghost:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+
+  .cover { background: var(--bg); padding: 20px 0 0; }
+  .cover img { display: block; width: min(1100px, 92%); height: auto; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--line); }
+
+  .hero { min-height: 88vh; display: flex; align-items: center; position: relative; overflow: hidden;
+    background: radial-gradient(900px 500px at 85% 15%, rgba(212,165,55,.18), transparent 60%),
+                radial-gradient(700px 420px at 5% 95%, rgba(46,199,217,.12), transparent 60%), var(--bg); }
+  .tag { display: inline-flex; align-items: center; gap: 10px; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700;
+    color: var(--silver); border: 1px solid #5A5244; padding: 7px 14px; border-radius: 999px; margin-bottom: 26px; }
+  .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 10px var(--rec); animation: blink 1.6s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; max-width: 15ch;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--silver) 45%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .subtitle { margin-top: 14px; font-size: 1.3rem; color: var(--gold); font-style: italic; }
+  .hero p { margin-top: 18px; color: var(--muted); font-size: 1.12rem; max-width: 58ch; }
+  .hero .cta { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .reel { position: absolute; right: -90px; top: 50%; transform: translateY(-50%); width: 440px; height: 440px; border-radius: 50%;
+    border: 1px dashed rgba(212,165,55,.35); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 3rem; color: rgba(212,165,55,.22); letter-spacing: .2em; pointer-events: none; }
+
+  .proof { border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .proof-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 18px; padding: 28px 0; text-align: center; }
+  .proof strong { display: block; color: var(--gold); font-size: 1.05rem; font-weight: 800; }
+  .proof span { color: var(--muted); font-size: .92rem; }
+
+  section { padding: 96px 0; }
+  .section-title { font-size: clamp(1.8rem, 3.5vw, 2.7rem); font-weight: 800; letter-spacing: -.01em; color: var(--silver); }
+  .section-sub { color: var(--muted); margin-top: 10px; max-width: 60ch; }
+  .eyebrow { color: var(--turq); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+
+  .grid { display: grid; gap: 22px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: border-color .2s ease, transform .2s ease; }
+  .card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .card .icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(212,165,55,.14); color: var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 18px; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--silver); }
+  .card p { color: var(--muted); font-size: .97rem; }
+  .card.featured { border-color: #5A4A22; background: linear-gradient(160deg, #241D0E, var(--bg-2)); }
+
+  .gallery-grid { display: grid; gap: 18px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .gallery-grid figure { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+  .gallery-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .4s ease; }
+  .gallery-grid figure:hover img { transform: scale(1.04); }
+
+  .paquete { display: grid; gap: 48px; grid-template-columns: 1fr 1fr; align-items: center; }
+  .paquete img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+  .paquete ul { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+  .paquete li { color: var(--muted); padding-left: 28px; position: relative; }
+  .paquete li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
+
+  .about { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about-grid { display: grid; gap: 56px; grid-template-columns: 1fr 1fr; align-items: center; }
+  .about p { color: var(--muted); margin-top: 18px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .stat strong { display: block; font-size: 1.5rem; color: var(--turq); font-weight: 800; }
+  .stat span { color: var(--muted); font-size: .92rem; }
+
+  .steps { display: grid; gap: 18px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .step { border-left: 3px solid var(--gold); padding: 6px 0 6px 18px; }
+  .step b { color: var(--gold); font-size: .85rem; letter-spacing: .15em; }
+  .step h4 { font-size: 1.05rem; margin: 6px 0; color: var(--silver); }
+  .step p { color: var(--muted); font-size: .95rem; }
+
+  .social { display: grid; gap: 22px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .social a { display: block; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; color: var(--text); transition: border-color .2s ease, transform .2s ease; }
+  .social a:hover { border-color: var(--turq); transform: translateY(-3px); text-decoration: none; }
+  .social .name { font-weight: 800; font-size: 1.15rem; color: var(--silver); }
+  .social small { color: var(--muted); display: block; margin-top: 6px; word-break: break-all; font-size: .9rem; }
+  .social .go { color: var(--turq); font-weight: 700; display: inline-block; margin-top: 14px; }
+
+  .contact { background: linear-gradient(180deg, var(--bg), #1A150B); }
+  .contact-grid { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .contact-cards { display: grid; gap: 16px; margin-top: 30px; }
+  .contact-card { display: flex; align-items: center; gap: 18px; padding: 20px 22px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); transition: border-color .2s ease, transform .2s ease; }
+  .contact-card:hover { border-color: var(--gold); transform: translateY(-2px); text-decoration: none; }
+  .contact-card .ico { width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: rgba(212,165,55,.14); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .contact-card small { color: var(--muted); display: block; font-size: .85rem; }
+  .contact-card strong { font-size: 1.1rem; word-break: break-all; color: var(--silver); }
+  .contact-card .arrow { margin-left: auto; color: var(--gold); font-weight: 800; font-size: 1.2rem; }
+  .primary-cta { background: var(--gold); border-color: var(--gold); }
+  .primary-cta:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+  .primary-cta .ico { background: rgba(0,0,0,.15); color: #111; }
+  .primary-cta small { color: #3A2A05; }
+  .primary-cta strong, .primary-cta .arrow { color: #111; }
+  .panel { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; }
+  .panel h3 { font-size: 1.3rem; margin-bottom: 14px; color: var(--silver); }
+  .panel ul { list-style: none; display: grid; gap: 14px; }
+  .panel li { color: var(--muted); padding-left: 28px; position: relative; }
+  .panel li::before { content: "✓"; position: absolute; left: 0; color: var(--turq); font-weight: 800; }
+  .panel .note { margin-top: 22px; color: var(--muted); font-size: .92rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .9rem; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .about-grid, .contact-grid, .paquete { grid-template-columns: 1fr; }
+    .reel { display: none; }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tag::before { animation: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#inicio">Video <span>Filmaciones</span> Omega</a>
+    <nav>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#redes">Redes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contacto">Reserva tu fecha</a>
+  </div>
+</header>
+
+<main>
+  <section class="cover" aria-label="Presentación">
+    <img src="images/flyer-portada.jpg" alt="Flyer de Video Filmaciones Omega, video y fotografía, con XV años, bodas, bautizos y primeras comuniones">
+  </section>
+
+  <section class="hero" id="inicio" style="padding:0">
+    <div class="container">
+      <span class="tag">Video y fotografía</span>
+      <h1>Capturamos tus mejores momentos.</h1>
+      <div class="subtitle">XV años · Bodas · Bautizos · Primeras comuniones</div>
+      <p>Filmamos y editamos videos con calidad profesional para que revivas cada detalle de tu celebración. Te creamos la mejor experiencia, preservando tus mejores momentos con experiencia y la mejor tecnología disponible.</p>
+      <div class="cta">
+        <a class="btn" href="#contacto">Reserva al 704 775-6946</a>
+        <a class="btn ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="reel" aria-hidden="true">OMEGA</div>
+  </section>
+
+  <div class="proof">
+    <div class="container proof-row">
+      <div><strong>XV años</strong><span>Tu noche especial, en video</span></div>
+      <div><strong>Bodas</strong><span>Ceremonia y celebración completas</span></div>
+      <div><strong>Bautizos y comuniones</strong><span>Momentos familiares que perduran</span></div>
+      <div><strong>Eventos sociales</strong><span>Cobertura completa de tu celebración</span></div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="container">
+      <div class="eyebrow">Servicios</div>
+      <h2 class="section-title">Para cada celebración</h2>
+      <p class="section-sub">Desde la idea hasta el video final, nos encargamos de cada etapa de la producción.</p>
+
+      <div class="grid">
+        <article class="card featured">
+          <div class="icon">&#9733;</div>
+          <h3>XV años</h3>
+          <p>Filmación y edición de tu gran noche: entrada, baile, brindis y los momentos que querrás revivir.</p>
+        </article>
+        <article class="card featured">
+          <div class="icon">&#9825;</div>
+          <h3>Bodas</h3>
+          <p>Ceremonia, celebración y detalles de tu gran día, con edición cuidada para que revivas cada momento.</p>
+        </article>
+        <article class="card featured">
+          <div class="icon">&#10047;</div>
+          <h3>Bautizos</h3>
+          <p>La bendición y la reunión familiar, capturadas con cariño para conservar el recuerdo.</p>
+        </article>
+        <article class="card featured">
+          <div class="icon">&#10022;</div>
+          <h3>Primeras comuniones</h3>
+          <p>Una fecha importante para tu familia, registrada con video y fotografía de calidad.</p>
+        </article>
+        <article class="card">
+          <div class="icon">&#9654;</div>
+          <h3>Cobertura de eventos</h3>
+          <p>Graduaciones, fiestas y celebraciones sociales, con cobertura completa de principio a fin.</p>
+        </article>
+        <article class="card">
+          <div class="icon">&#9632;</div>
+          <h3>Videoclip de tu celebración</h3>
+          <p>Un video corto con los mejores momentos de tu fiesta, listo para compartir con familia y amigos.</p>
+        </article>
+        <article class="card">
+          <div class="icon">&#9679;</div>
+          <h3>Edición y contenido para redes</h3>
+          <p>Edición, corrección de color, subtítulos y formatos listos para YouTube, Facebook, Instagram y TikTok.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" style="padding-top:0">
+    <div class="container">
+      <div class="eyebrow">Galería</div>
+      <h2 class="section-title">Momentos que hablan por sí solos</h2>
+      <p class="section-sub">Algunos de nuestros trabajos en XV años, bodas y graduaciones.</p>
+      <div class="gallery-grid">
+        <figure><img src="images/boda.jpg" alt="Novios saliendo de la iglesia entre burbujas, rodeados de damas y padrinos" loading="lazy"></figure>
+        <figure><img src="images/quince-sesion.jpg" alt="Quinceañera con vestido rosa de tul en sesión fotográfica al aire libre" loading="lazy"></figure>
+        <figure><img src="images/quince-jardin.jpg" alt="Quinceañera con vestido rosa de capas de tul en un jardín" loading="lazy"></figure>
+        <figure><img src="images/graduacion.jpg" alt="Graduada de enfermería con toga y birrete en el campus" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="paquetes" style="padding-top:0">
+    <div class="container paquete">
+      <div>
+        <div class="eyebrow">Cobertura total</div>
+        <h2 class="section-title">Todo tu evento en un solo paquete</h2>
+        <p class="section-sub">Cubrimos tu celebración de principio a fin, con entregables para revivirla en casa.</p>
+        <ul>
+          <li>Sesión y videoclip previos</li>
+          <li>Foto 24x36 en canvas</li>
+          <li>Libro fotográfico</li>
+          <li>Libro de firmas</li>
+          <li>Fotos ilimitadas en USB</li>
+          <li>Video en USB</li>
+          <li>Cobertura en casa, iglesia o salón</li>
+        </ul>
+        <div style="margin-top:28px"><a class="btn" href="#contacto">Pregunta por el paquete</a></div>
+      </div>
+      <img src="images/flyer-cobertura.jpg" alt="Flyer del paquete de cobertura total para bodas y quinceañeras" loading="lazy">
+    </div>
+  </section>
+
+  <section class="about" id="nosotros">
+    <div class="container about-grid">
+      <div>
+        <div class="eyebrow">Nosotros</div>
+        <h2 class="section-title">Pasión por cada detalle</h2>
+        <p>Somos Video Filmaciones Omega, un equipo dedicado a capturar momentos y convertirlos en videos que transmiten emociones. Trabajamos con equipo profesional, planeación cuidadosa y atención personal en cada proyecto.</p>
+        <p>Nuestro objetivo es que cada video refleje la identidad de quien lo solicita, una quinceañera, una pareja, una familia o un grupo de amigos.</p>
+        <div style="margin-top:28px"><a class="btn" href="#contacto">Hablemos de tu celebración</a></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>Calidad</strong><span>Equipo y edición profesional</span></div>
+        <div class="stat"><strong>A tu medida</strong><span>Cada celebración se planea contigo</span></div>
+        <div class="stat"><strong>Experiencia</strong><span>Cuidado y dedicación en cada detalle de tu celebración</span></div>
+        <div class="stat"><strong>Video y foto</strong><span>Un equipo para todo tu evento</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="container">
+      <div class="eyebrow">Proceso</div>
+      <h2 class="section-title">Así de fácil trabajamos contigo</h2>
+      <p class="section-sub">Un proceso simple y transparente, de principio a fin.</p>
+      <div class="steps">
+        <div class="step"><b>01</b><h4>Contacto</h4><p>Nos cuentas tu evento, fecha y necesidades.</p></div>
+        <div class="step"><b>02</b><h4>Propuesta</h4><p>Recibes una cotización clara y sin sorpresas.</p></div>
+        <div class="step"><b>03</b><h4>Filmación</h4><p>Grabamos con equipo profesional y planeación previa.</p></div>
+        <div class="step"><b>04</b><h4>Edición</h4><p>Editamos, ajustamos color y audio, y revisamos contigo.</p></div>
+        <div class="step"><b>05</b><h4>Entrega</h4><p>Recibes tu video final listo para compartir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="redes" style="padding-top:0">
+    <div class="container">
+      <div class="eyebrow">Portafolio y redes</div>
+      <h2 class="section-title">Míralo en nuestros canales</h2>
+      <p class="section-sub">Revisa nuestros trabajos y síguenos para ver los proyectos más recientes.</p>
+      <div class="social">
+        <a href="https://www.youtube.com/omegavh" target="_blank" rel="noopener">
+          <div class="name">YouTube</div>
+          <small>youtube.com/omegavh</small>
+          <span class="go">Ver videos →</span>
+        </a>
+        <a href="https://www.facebook.com/vfomega?locale=es_LA" target="_blank" rel="noopener">
+          <div class="name">Facebook</div>
+          <small>facebook.com/vfomega</small>
+          <span class="go">Ver publicaciones →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="container contact-grid">
+      <div>
+        <div class="eyebrow">Contacto</div>
+        <h2 class="section-title">Reserva tu fecha</h2>
+        <p class="section-sub">Escríbenos o llámanos. Te respondemos a la brevedad y te damos una cotización personalizada.</p>
+
+        <div class="contact-cards">
+          <a class="contact-card primary-cta" href="https://wa.me/17047756946" target="_blank" rel="noopener">
+            <div class="ico">&#128172;</div>
+            <div><small>La forma más rápida</small><strong>Escríbenos por WhatsApp</strong></div>
+            <span class="arrow">→</span>
+          </a>
+          <a class="contact-card" href="tel:+17047756946">
+            <div class="ico">&#9742;</div>
+            <div><small>Llámanos o reserva</small><strong>(704) 775-6946</strong></div>
+            <span class="arrow">→</span>
+          </a>
+          <a class="contact-card" href="mailto:omegavf@outlook.com">
+            <div class="ico">&#9993;</div>
+            <div><small>Escríbenos por correo</small><strong>omegavf@outlook.com</strong></div>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h3>Al reservar, cuéntanos</h3>
+        <ul>
+          <li>Tipo de celebración: XV años, boda, bautizo, comunión o evento</li>
+          <li>Fecha y ciudad del evento</li>
+          <li>Si necesitas solo video, solo foto, o ambos</li>
+          <li>Si buscas un video corto para redes o uno completo</li>
+        </ul>
+        <p class="note">Con estos datos preparamos tu cotización.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>&copy; <span id="year"></span> Video Filmaciones Omega. Todos los derechos reservados.</span>
+    <span>omegavf@outlook.com · (704) 775-6946</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
